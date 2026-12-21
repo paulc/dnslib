@@ -50,6 +50,10 @@ class Bimap(object):
         TestError: TEST: Invalid forward lookup: [99]
         >>> TEST.get(99)
         '99'
+        >>> TEST.get(99,'')
+        ''
+        >>> TEST.get(99,0)
+        0
 
         # Test with callable error
         >>> def _error(name,key,forward):
@@ -95,7 +99,7 @@ class Bimap(object):
         try:
             return self.forward[k]
         except KeyError as e:
-            return default or str(k)
+            return str(k) if default is None else default
 
     def __getitem__(self,k):
         try:
